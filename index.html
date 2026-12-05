@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Mohamed – Digital Forensics Portfolio</title>
+<style>
+:root{--bg:#0d1520;--panel:#142031;--line:#243449;--text:#d8e1ec;--muted:#8a9bb0;--tag:#f4b43a;--cyan:#5cc8e8;--red:#ef6f6c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:var(--cyan)}
+a:focus-visible,button:focus-visible,.hx:focus-visible{outline:2px solid var(--tag);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;background:rgba(13,21,32,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:22px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap}
+nav b{margin-right:auto;font-family:Consolas,"Courier New",monospace;color:var(--tag)}
+nav a{color:var(--muted);text-decoration:none;font-size:.92rem}
+nav a:hover{color:var(--text)}
+.hero{padding:72px 0 56px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.1;margin:0 0 14px;font-weight:700}
+.hero p.lead{max-width:600px;color:var(--muted);font-size:1.1rem;margin:0 0 30px}
+.dump{background:#0a111a;border:1px solid var(--line);border-radius:8px;padding:18px 20px;font:14px/1.9 Consolas,"Courier New",monospace;overflow-x:auto}
+.dump .row{display:flex;gap:22px;white-space:nowrap}
+.off{color:#4b5d73}
+.asc{color:var(--muted)}
+.hx{cursor:pointer;border-radius:3px;padding:0 2px;color:var(--text)}
+.hx.a{background:rgba(244,180,58,.2);color:var(--tag)}
+.hx.b{background:rgba(92,200,232,.18);color:var(--cyan)}
+.hx.c{background:rgba(239,111,108,.18);color:var(--red)}
+.hx.on{outline:1px solid currentColor}
+#note{margin:12px 0 0;min-height:3.2em;color:var(--muted);font-size:.93rem}
+#note b{color:var(--text)}
+.hint{font-size:.82rem;color:#5d6f85;margin-top:6px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:1.7rem;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:640px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;counter-increment:s}
+.step::before{content:"Step " counter(s);display:block;font:.78rem Consolas,monospace;color:var(--tag);margin-bottom:6px}
+.step h3{margin:0 0 4px;font-size:1.05rem}
+.step p{margin:0;color:var(--muted);font-size:.9rem}
+.case{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--tag);border-radius:8px;padding:24px;margin-bottom:22px}
+.case h3{margin:0 0 4px;font-size:1.3rem}
+.tagline{display:inline-block;font:.8rem Consolas,monospace;background:var(--tag);color:#1a1405;padding:2px 10px;border-radius:3px;margin-bottom:12px;font-weight:700}
+.case ul{padding-left:20px;margin:10px 0 0}
+.case li{margin-bottom:5px}
+.pills span{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:2px 12px;margin:3px 4px 3px 0;font-size:.85rem;color:var(--muted)}
+.scroll{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--tag);font-weight:600;font-size:.85rem}
+td code{font-family:Consolas,monospace;color:var(--cyan);font-size:.88rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.box h3{margin:0 0 10px;font-size:1.05rem}
+.box ul{margin:0;padding-left:18px;color:var(--muted)}
+.box li{margin-bottom:4px}
+.coc{font-family:Consolas,monospace;font-size:.85rem;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:14px;margin-top:18px}
+footer{border-top:1px solid var(--line);padding:36px 0 56px;color:var(--muted)}
+footer a{margin-right:18px}
+.hero{background:radial-gradient(ellipse at 85% 0%,rgba(92,200,232,.14),transparent 55%),radial-gradient(ellipse at 0% 100%,rgba(244,180,58,.08),transparent 50%)}
+.dump{position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(92,200,232,.15),0 12px 40px rgba(0,0,0,.45)}
+.dump::after{content:"";position:absolute;left:0;right:0;top:0;height:36px;background:linear-gradient(to bottom,transparent,rgba(92,200,232,.18),transparent);animation:scan 3.2s ease-in-out 2;pointer-events:none}
+@keyframes scan{from{transform:translateY(-40px)}to{transform:translateY(140px)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.stat{border:1px solid var(--line);background:rgba(20,32,49,.7);border-radius:8px;padding:14px 16px}
+.stat b{display:block;font-size:1.9rem;color:var(--tag);line-height:1.1}
+.stat span{font-size:.85rem;color:var(--muted)}
+.banner{margin-top:26px;border:1px dashed var(--tag);color:var(--tag);border-radius:6px;padding:10px 14px;font:.85rem Consolas,monospace;background:rgba(244,180,58,.06)}
+.tl{position:relative;margin-left:8px;padding-left:28px;border-left:2px solid var(--line)}
+.tl .item{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin-bottom:22px}
+.tl .item::before{content:"";position:absolute;left:-37px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan)}
+.tl .item.sample::before{border-color:var(--tag)}
+.tl h3{margin:0;font-size:1.15rem}
+.when{color:var(--muted);font-size:.88rem;margin:2px 0 10px}
+.badge{display:inline-block;font:700 .72rem Consolas,monospace;padding:2px 9px;border-radius:3px;margin-left:8px;vertical-align:middle}
+.badge.real{background:var(--cyan);color:#06222b}
+.badge.smp{background:var(--tag);color:#1a1405}
+.tl ul{margin:0;padding-left:20px}
+.tl li{margin-bottom:5px}
+body{background-image:linear-gradient(rgba(92,200,232,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(92,200,232,.045) 1px,transparent 1px);background-size:44px 44px;background-attachment:fixed}
+.hero h1{background:linear-gradient(100deg,#fff 0%,var(--cyan) 45%,var(--tag) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(92,200,232,.25))}
+.prompt{font:1rem Consolas,"Courier New",monospace;color:var(--cyan);margin:0 0 18px}
+.prompt i{color:var(--tag);font-style:normal}
+.prompt::after{content:"";display:inline-block;width:9px;height:1.05em;background:var(--tag);margin-left:6px;vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h2{display:flex;align-items:center;gap:12px}
+h2::before{content:"";width:6px;height:1.5rem;background:linear-gradient(var(--tag),var(--cyan));border-radius:3px}
+.step,.case,.box,.stat,.tl .item{transition:transform .2s,border-color .2s,box-shadow .2s}
+.step:hover,.box:hover,.stat:hover,.tl .item:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 8px 28px rgba(92,200,232,.15)}
+.case{position:relative;background:linear-gradient(135deg,#17263a,#112033);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.case:hover{border-color:var(--tag);box-shadow:0 10px 36px rgba(244,180,58,.14)}
+.case::after{content:"EVIDENCE";position:absolute;top:18px;right:-34px;transform:rotate(35deg);font:700 .68rem Consolas,monospace;letter-spacing:2px;color:rgba(244,180,58,.45);border:1px solid rgba(244,180,58,.35);padding:2px 38px}
+.case{overflow:hidden}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:16px 0 4px}
+.node{font:.8rem Consolas,monospace;padding:6px 12px;border-radius:20px;background:#0a111a;border:1px solid var(--cyan);color:var(--cyan)}
+.node.hot{border-color:var(--red);color:var(--red);box-shadow:0 0 14px rgba(239,111,108,.3)}
+.arrow{color:var(--tag)}
+.step::before{font-size:.8rem;background:rgba(244,180,58,.12);display:inline-block;padding:1px 8px;border-radius:3px}
+.stat b{background:linear-gradient(var(--tag),#ffdf9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+tr:hover td{background:rgba(92,200,232,.05)}
+.badge.smp{box-shadow:0 0 12px rgba(244,180,58,.4)}
+@media(max-width:760px){.case::after{display:none}.stats{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.prompt::after{animation:none}.step,.case,.box,.stat,.tl .item{transition:none}}
+@media(prefers-reduced-motion:reduce){.dump::after{animation:none;display:none}}
+
+@media(max-width:460px){.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>AM-DF-001</b><a href="#approach">Approach</a><a href="#cases">Case files</a><a href="#experience">Experience</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <p class="prompt"><i>analyst@sift</i>:~$ ./investigate --case AM-DF-001</p>
+  <h1>Ahmed Mohamed<br>Digital Forensics Portfolio</h1>
+  <p class="lead">I spend my time breaking into networks, then reading the evidence I leave behind. This portfolio looks at attacks from the investigator's chair.</p>
+  <div class="dump" aria-label="Hex dump of the start of a JPEG file">
+    <div class="row"><span class="off">00000000</span>
+      <span><span class="hx a" tabindex="0" data-n="a">FF D8</span> <span class="hx b" tabindex="0" data-n="b">FF E0 00 10</span> <span class="hx c" tabindex="0" data-n="c">4A 46 49 46 00</span> 01 01 00</span>
+      <span class="asc">....JFIF....</span></div>
+    <div class="row"><span class="off">00000010</span>
+      <span><span class="hx a" tabindex="0" data-n="d">00 01 00 01</span> 00 00 FF E1 45 78 69 66</span>
+      <span class="asc">........Exif</span></div>
+  </div>
+  <p id="note"><b>Tap a highlighted byte group.</b> Every file starts by telling you what it is, whatever its extension claims.</p>
+  <div class="stats">
+    <div class="stat"><b>7</b><span>attack steps traced to log evidence</span></div>
+    <div class="stat"><b>4</b><span>step investigation method</span></div>
+    <div class="stat"><b>3</b><span>case files</span></div>
+    <div class="stat"><b>2027</b><span>graduating, open to DFIR roles</span></div>
+  </div>
+  <div class="banner">TEMPLATE NOTE: entries tagged SAMPLE are placeholders for the assignment. Replace them with real experience after graduation.</div>
+</div></header>
+
+<section id="approach"><div class="wrap">
+  <h2>How I work an investigation</h2>
+  <p class="sub">A repeatable process matters more than any single tool. Evidence that cannot be defended is worthless in a report.</p>
+  <div class="steps">
+    <div class="step"><h3>Identify</h3><p>Define the question, the systems in scope and the artifacts worth collecting.</p></div>
+    <div class="step"><h3>Preserve</h3><p>Work on copies, hash everything, record who touched what and when.</p></div>
+    <div class="step"><h3>Analyze</h3><p>Build a timeline, correlate logs, metadata and traffic, test each theory.</p></div>
+    <div class="step"><h3>Report</h3><p>Write findings for two readers: the engineer who fixes it and the manager who funds it.</p></div>
+  </div>
+  <div class="coc">CHAIN OF CUSTODY NOTE<br>Original evidence is never modified. Every hash (MD5/SHA-256) is recorded before and after analysis, and every finding points back to a specific artifact.</div>
+</div></section>
+
+<section id="cases"><div class="wrap">
+  <h2>Case files</h2>
+  <p class="sub">Three investigations, from the evidence side.</p>
+
+  <article class="case">
+    <span class="tagline">CASE 01 · IMAGE PROVENANCE</span>
+    <h3>What can one downloaded photo tell you?</h3>
+    <p>A presentation using the SIFT Workstation to pull every available piece of information out of a single image downloaded from the internet, with an optional steganography test to check for hidden data.</p>
+    <ul>
+      <li><b>Identity:</b> file signature and hashes, to confirm the file is what it claims to be.</li>
+      <li><b>Metadata:</b> EXIF fields such as device, software, timestamps and any GPS data that survived upload.</li>
+      <li><b>Hidden content:</b> embedded thumbnails, appended data and printable strings; steganography checks as an extension.</li>
+    </ul>
+  </article>
+
+  <article class="case">
+    <span class="tagline">CASE 02 · INTRUSION RECONSTRUCTION</span>
+    <h3>Reading my own attack chain as evidence</h3>
+    <p>In my DEPI graduation project I compromised a segmented network from DMZ to domain controller. Here is what that same chain leaves behind for a defender to find.</p>
+    <div class="chain" aria-label="Attack chain">
+      <span class="node">Recon</span><span class="arrow">▸</span><span class="node">SQLi</span><span class="arrow">▸</span><span class="node">SSH root</span><span class="arrow">▸</span><span class="node">Spraying</span><span class="arrow">▸</span><span class="node">Kerberoast</span><span class="arrow">▸</span><span class="node">PsExec</span><span class="arrow">▸</span><span class="node hot">NTDS.dit</span>
+    </div>
+    <div class="scroll"><table>
+      <tr><th>Attacker action</th><th>Where the evidence lives</th><th>What to look for</th></tr>
+      <tr><td>Recon scans (Nmap, Gobuster, Nikto)</td><td>Web server and firewall logs</td><td>Bursts of requests, 404 floods, scanner user agents</td></tr>
+      <tr><td>Manual SQL injection</td><td>Web access logs, database logs</td><td>Quotes, <code>UNION</code> and <code>OR 1=1</code> patterns in query strings</td></tr>
+      <tr><td>SSH privilege escalation to root</td><td>Linux auth logs, shell history</td><td>Successful logins after odd hours, new sessions, sudo use</td></tr>
+      <tr><td>Password spraying</td><td>Domain controller Security log</td><td>Event <code>4625</code> across many accounts from one source</td></tr>
+      <tr><td>Kerberoasting</td><td>Domain controller Security log</td><td>Event <code>4769</code> with RC4 encryption (<code>0x17</code>) for service accounts</td></tr>
+      <tr><td>PsExec lateral movement</td><td>Target host System and Security logs</td><td>Event <code>7045</code> new service, <code>4624</code> logon type 3, ADMIN$ writes</td></tr>
+      <tr><td>NTDS.dit extraction (secretsdump)</td><td>Domain controller logs, disk artifacts</td><td>Remote registry and shadow copy activity, replication-style access</td></tr>
+    </table></div>
+    <ul>
+      <li>Every technique was already mapped to MITRE ATT&amp;CK; next step is pairing each with a detection and a timeline entry.</li>
+    </ul>
+  </article>
+
+  <article class="case">
+    <span class="tagline">CASE 03 · REMEDIATION</span>
+    <h3>From finding to fix</h3>
+    <p>The engagement ended with technical and executive reports and a prioritized remediation roadmap, written to NIST SP 800-115 and PTES. Forensic thinking sharpened it: each fix names the log source that would have caught the attack.</p>
+    <div class="pills"><span>Parameterized queries</span><span>Strong service account passwords</span><span>AES-only Kerberos</span><span>Lockout and spray alerts</span><span>Network segmentation</span></div>
+  </article>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="sub">Real work sits next to clearly marked sample entries that show how a finished portfolio reads.</p>
+  <div class="tl">
+    <div class="item">
+      <h3>Red Team Lead, Graduation Project<span class="badge real">REAL</span></h3>
+      <div class="when">DEPI (Digital Egypt Pioneers Initiative) · 2026</div>
+      <ul>
+        <li>Led a team through a four-phase engagement: reconnaissance, initial access, lateral movement and domain compromise.</li>
+        <li>Documented every technique against MITRE ATT&amp;CK and delivered technical and executive reports.</li>
+        <li>Reviewed the chain afterwards to identify which logs would have exposed each step.</li>
+      </ul>
+    </div>
+    <div class="item sample">
+      <h3>Junior DFIR Analyst, Intern<span class="badge smp">SAMPLE</span></h3>
+      <div class="when">Company Name · City · Summer 2027</div>
+      <ul>
+        <li>Collected and hashed disk images, preserving evidence with documented chain of custody.</li>
+        <li>Built super-timelines from Windows event logs and file system artifacts to reconstruct incidents.</li>
+        <li>Wrote findings for both technical staff and management.</li>
+      </ul>
+    </div>
+    <div class="item sample">
+      <h3>Security Lab Researcher<span class="badge smp">SAMPLE</span></h3>
+      <div class="when">University Security Lab · 2026 to 2027</div>
+      <ul>
+        <li>Analyzed captured network traffic to separate normal behavior from attacker activity.</li>
+        <li>Wrote Python scripts to parse logs and flag brute-force and spraying patterns.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="toolkit"><div class="wrap">
+  <h2>Toolkit and foundations</h2>
+  <div class="grid">
+    <div class="box"><h3>Tools</h3>
+      <div class="pills"><span>SIFT Workstation</span><span>Wireshark</span><span>Nmap</span><span>Hashcat</span><span>BloodHound</span><span>Impacket</span><span>Mimikatz</span><span>Burp Suite</span><span>Kali Linux</span></div></div>
+    <div class="box"><h3>Frameworks</h3>
+      <ul><li>MITRE ATT&amp;CK</li><li>Lockheed Martin Cyber Kill Chain</li><li>NIST SP 800-115</li><li>PTES</li></ul></div>
+    <div class="box"><h3>Systems</h3>
+      <ul><li>Windows Server and Active Directory</li><li>Linux administration</li><li>TCP/IP, OSI, segmentation, VPN overlays</li></ul></div>
+    <div class="box"><h3>Scripting</h3>
+      <ul><li>Python and Bash for parsing and automation</li><li>C++, Java, SQL</li><li>Own packet-filtering tool in Python</li></ul></div>
+  </div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <p><b style="color:var(--text)">Ahmed Mohamed</b> · Computer Science, Egyptian Russian University (expected 2027) · Cairo, Egypt</p>
+  <a href="mailto:ahmed.sw404@gmail.com">ahmed.sw404@gmail.com</a>
+  <a href="https://linkedin.com/in/ahmed-mohamed-163144347">LinkedIn</a>
+  <a href="https://github.com/Ahmad-Mobarak/Red-Team-Operations">GitHub</a>
+</div></footer>
+
+<script>
+const notes={
+ a:"<b>FF D8</b>: the JPEG start-of-image marker. Rename it to .txt and these two bytes still say it's a JPEG.",
+ b:"<b>FF E0</b>: the APP0 segment, with its length (16 bytes). Segments like this carry the metadata.",
+ c:"<b>4A 46 49 46 00</b>: ASCII for \"JFIF\", the format's own label. File carving tools search for patterns like this.",
+ d:"<b>Version and density fields</b>: small details, but they help fingerprint which software wrote the file.",
+};
+const note=document.getElementById('note');
+document.querySelectorAll('.hx').forEach(el=>{
+ const show=()=>{document.querySelectorAll('.hx').forEach(x=>x.classList.remove('on'));el.classList.add('on');note.innerHTML=notes[el.dataset.n]};
+ el.addEventListener('click',show);
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}});
+});
+</script>
+</body>
+</html>
